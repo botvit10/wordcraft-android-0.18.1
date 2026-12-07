@@ -1,0 +1,55 @@
+[package]
+name = "wordcraft-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "WordCraft Android app (eframe + android-activity + SAF bridge)"
+
+[lib]
+name = "wordcraft_android"
+crate-type = ["cdylib", "lib"]
+
+[lints.rust]
+# android_main requires #[unsafe(no_mangle)]. Keep all unsafe isolated to the entry symbol.
+unsafe_code = "allow"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)"] }
+
+[lints.clippy]
+cognitive_complexity = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "deny"
+type_complexity = "allow"
+
+[dependencies]
+wordcraft-control-key = { workspace = true }
+wordcraft-doc = { workspace = true }
+wordcraft-engine = { workspace = true }
+wordcraft-fonts = { workspace = true }
+wordcraft-geom = { workspace = true }
+wordcraft-proof = { workspace = true }
+wordcraft-ui-egui = { workspace = true }
+craft = { workspace = true, features = [
+    "ui",
+    "automation",
+    "print",
+    "settings",
+    "window",
+    "platform-appearance",
+    "platform-clipboard",
+] }
+egui = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+eframe = { workspace = true, features = ["default_fonts", "android-native-activity", "glow"] }
+jni = "0.22.4"
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+
+[dev-dependencies]
+tempfile = "3"

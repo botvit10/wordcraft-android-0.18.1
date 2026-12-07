@@ -1,0 +1,23 @@
+*~
+plan/
+/target
+/dist
+/corpus
+/log
+.DS_Store
+/.claude/
+/target-*/
+/craft-fonts/
+/.nightly-tools
+/.nightly-input
+/craft-i18n
+__pycache__/
+
+# Local Android build inputs and outputs
+/apps/wordcraft-android/android/.kotlin/
+/apps/wordcraft-android/android/app/src/main/assets/win_fonts/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
